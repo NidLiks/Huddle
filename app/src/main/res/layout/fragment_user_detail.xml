@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragments.UserDetail">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:id="@+id/screen">
+
+
+        <ImageView
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:src="@mipmap/huddle"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Спасибо, что выбрали нас!"
+            android:textSize="30dp"
+            android:textColor="@color/blue"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16dp"
+            android:text="Время регистрации! Придумайте юзернейм!"
+            android:textColor="@color/black"/>
+
+        <EditText
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:id="@+id/et_username"
+            android:hint="   Имя пользователя (юзернейм)"
+            android:textSize="20dp"
+            android:inputType="text"
+            android:drawableStart="@drawable/ic_person"
+            android:layout_marginTop="40dp"/>
+
+
+        <Button
+            android:layout_width="250dp"
+            android:layout_height="50dp"
+            android:id="@+id/btn_continue"
+            android:backgroundTint="@color/blue"
+            android:hint="Вперёд!"
+            android:textSize="20dp"
+            android:textColorHint="@color/white"
+            android:layout_marginTop="25dp"/>
+
+
+    </LinearLayout>
+
+</FrameLayout>

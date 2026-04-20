@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "311856291049",
+    "project_id": "huddleeee",
+    "storage_bucket": "huddleeee.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:311856291049:android:c46d1602c8e405623c2478",
+        "android_client_info": {
+          "package_name": "com.nidliksteam.huddle"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCT14IVXNNAVc2r8bYHmUukf3Eit33Nc28"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
