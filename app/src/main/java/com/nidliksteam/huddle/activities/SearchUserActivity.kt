@@ -16,7 +16,7 @@ import com.nidliksteam.huddle.models.Users
 class SearchUserActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySearchUserBinding
-    private lateinit var adapter: SearchUserAdapter
+    private var adapter: SearchUserAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,8 +33,10 @@ class SearchUserActivity : AppCompatActivity() {
             finish()
         }
 
+        binding.userList.layoutManager = LinearLayoutManager(this)
+
         binding.searchBtn.setOnClickListener {
-            val searchText = binding.etSearch.text.toString()
+            val searchText = binding.etSearch.text.toString().trim()
 
             if (searchText.isEmpty()){
                 binding.etSearch.error = "Пожалуйста, введите юзернейм!"
@@ -45,6 +47,9 @@ class SearchUserActivity : AppCompatActivity() {
     }
 
     private fun setupSearchRecyclerView(searchText: String) {
+        // Останавливаем старый адаптер, если он был
+        adapter?.stopListening()
+
         val query = FirebaseDatabase.getInstance().getReference("AllUsers")
             .child("Users")
             .orderByChild("userName")
@@ -56,30 +61,17 @@ class SearchUserActivity : AppCompatActivity() {
             .build()
 
         adapter = SearchUserAdapter(option)
-        binding.userList.layoutManager = LinearLayoutManager(this)
         binding.userList.adapter = adapter
-        adapter.startListening()
+        adapter?.startListening()
     }
 
     override fun onStart() {
         super.onStart()
-        if (::adapter.isInitialized) {
-            adapter.startListening()
-        }
+        adapter?.startListening()
     }
 
     override fun onStop() {
         super.onStop()
-        if (::adapter.isInitialized) {
-            adapter.stopListening()
-        }
-    }
-
-    override fun onLowMemory() {
-        super.onLowMemory()
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
+        adapter?.stopListening()
     }
 }
